@@ -1,0 +1,102 @@
+/* Design tokens: calm, high contrast, severity colour-coded (requirements Section 9). */
+:root {
+  --ink: #14202b;
+  --ink-soft: #3d4b57;
+  --paper: #ffffff;
+  --page: #f4f6f8;
+  --line: #c9d1d9;
+  --focus: #0b57d0;
+  --danger: #b3261e;
+
+  --sev1: #c62828;
+  --sev1-bg: #fdecea;
+  --sev2: #e65100;
+  --sev2-bg: #fff1e0;
+  --sev3: #b28704;
+  --sev3-bg: #fff8d6;
+  --sev4: #1565c0;
+  --sev4-bg: #e3f0fd;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--page);
+}
+
+h1 { font-size: 1.6rem; margin: 0.5rem 0 1rem; }
+h2 { font-size: 1.25rem; }
+
+a { color: var(--focus); }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  color: var(--ink);
+  border: 2px solid var(--ink-soft);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+
+.error { color: var(--danger); font-weight: 600; margin: 0.35rem 0 0.75rem; }
+
+/* Big tap targets for use on a phone at 3 a.m. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-quiet { background: transparent; }
+
+@media (max-width: 43.75rem) {
+  .btn { width: 100%; }
+  .page { padding: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

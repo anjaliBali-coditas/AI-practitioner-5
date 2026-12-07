@@ -1,0 +1,16 @@
+# Local development: in-memory database that mimics PostgreSQL. Data resets on every restart.
+spring:
+  datasource:
+    url: jdbc:h2:mem:incident;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+
+logging:
+  level:
+    com.incidentresponse: DEBUG
+
+app:
+  security:
+    jwt:
+      # Development only. Production reads JWT_SECRET from the environment.
+      secret: dev-only-secret-change-me-0123456789-abcdefghij
